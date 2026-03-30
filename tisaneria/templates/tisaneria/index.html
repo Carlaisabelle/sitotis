@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Ciao!{% endblock %}
+{% block content %}
+{% if not user.is_authenticated %}
+<h1>Ciao! Benvenut* alla Tisaneria!</h1>
+<h2>Cosa vuoi fare?</h2>
+<div class="form-btn-link">
+    <form action="{% url 'menu' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn-tisaneria">Consulta il menù</button>
+    </form>
+    <form action="{% url 'crea-profilo' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn-tisaneria">Crea il tuo profilo</button>
+    </form>
+    <form action="{% url 'login' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn-tisaneria">Accedi</button>
+    </form>
+</div>
+<div class="cup-kettle-container">
+    <img src="{% static 'img/cup-kettle.png' %}" 
+         alt="Tazza di tisana fumante e teiera botanica" 
+         class="cup-kettle-img">
+</div>
+{% endif %}
+
+{% if user.is_authenticated and user.ruolo == 'CU' %}
+<h1>Ciao, {{ user.username.title }}!</h1>
+<h2>Cosa vuoi fare?</h2>
+<form action="{% url 'catalogo' %}" method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn-tisaneria">Consulta il Menù</button>
+</form>
+<form action="{% url 'profilo' %}" method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn-tisaneria">Vai al Tuo Profilo</button>
+</form>
+<div class="cup-kettle-container">
+    <img src="{% static 'img/cup-kettle.png' %}" 
+         alt="Tazza di tisana fumante e teiera botanica" 
+         class="cup-kettle-img">
+</div>
+{% endif %}
+{% if user.is_authenticated and user.ruolo != 'CU' %}
+<h1>Ciao, {{ user.username.title }}!</h1>
+<h2>Cosa vuoi fare?</h2>
+<form action="{% url 'catalogo' %}" method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn-tisaneria">Catalogo Tisane</button>
+</form>
+<form action="{% url 'retrobottega' %}" method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn-tisaneria">Retrobottega</button>
+</form>
+<form action="{% url 'profilo' %}" method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn-tisaneria">Il Tuo Profilo</button>
+</form>
+{% endif %}
+{% endblock %}

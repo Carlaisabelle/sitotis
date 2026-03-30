@@ -1,0 +1,767 @@
+// 1. Variabili
+$site-forest: #2f402f;
+$site-teal:   #d47e0d;
+$site-bg:     #d7cdb7;
+$white:       #ffffff;
+
+// 2. Reset e Base
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: $site-bg;
+    color: $site-forest;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column; 
+    min-height: 100vh; // Fondamentale per dire "sii alto quanto lo schermo"
+    margin: 0;
+}
+
+main {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+main.container {
+    flex: 1; 
+    width: 100%;
+    
+    // Mantieni le tue impostazioni di centratura che abbiamo fatto all'inizio
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    
+    // I tuoi margini responsivi
+    padding: 2rem 1rem;
+}
+
+
+.site-footer {
+    width: 100%;
+    background-color: transparent; // Sfondo trasparente per far vedere il colore del body
+    padding-bottom: 2rem;
+    margin-top: auto; // Fondamentale per spingere in basso
+
+    .footer-content {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        // LA RIGA CENTRATA AL 60%
+        &::before {
+            content: "";
+            display: block;
+            width: 60%;                // Ecco il tuo 60%
+            height: 1px;               // Spessore della riga
+            background-color: rgba($site-forest, 0.2); // Colore foresta sfumato
+            margin-bottom: 1.5rem;     // Spazio tra riga e testo
+        }
+
+        p {
+            font-size: 0.85rem;
+            color: rgba($site-forest, 0.6);
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1px;
+        }
+    }
+}
+
+a {
+    color: $site-forest;
+    &:hover {
+        color: $site-teal;
+    }
+}
+.nascosta {
+    display: none;
+}
+
+// 3. Navbar (Mobile First)
+// static/scss/style.scss
+
+// Modifica il blocco header
+// 3. Navbar (Ripristino Stabile e Pulito)
+header {
+    width: 100%;
+    position: relative; // Torniamo alla posizione normale
+}
+
+.navbar {
+    background-color: $site-forest;
+    padding: 1rem 0;
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    color: $white;
+    text-decoration: none;
+    font-family: 'Indie Flower', cursive;
+    font-size: 1.8rem;
+}
+
+.nav-toggle {
+    background: none;
+    border: none;
+    color: $site-bg;
+    font-size: 2rem;
+    cursor: pointer;
+    display: block; // Visibile su mobile
+
+    &:hover {
+        color: $site-teal;
+    }
+}
+
+.nav-menu {
+    display: none; // Nascosto di default su mobile
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: $site-forest;
+    padding: 1rem 0;
+    z-index: 1000;
+    
+    &.nav-menu-visible {
+        display: block;
+    }
+}
+
+.nav-list {
+    list-style: none; // QUESTO RIMUOVE I PALLINI
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-link {
+    color: rgba($white, 0.8);
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer;
+
+    &:hover {
+        color: $site-teal;
+        transform: scale(1.1);
+    }
+}
+
+// 4. Media Queries per Desktop (Ripristino Orizzontale)
+@media (min-width: 992px) {
+    .nav-toggle {
+        display: none; // Nasconde la tazzina su PC
+    }
+
+    .nav-menu {
+        display: block; // Sempre visibile su PC
+        position: static;
+        width: auto;
+        padding: 0;
+        background: transparent;
+    }
+
+    .nav-list {
+        flex-direction: row; // Mette i link uno di fianco all'altro
+        gap: 2rem;
+    }
+}
+
+.nav-link {
+    color: rgba($white, 0.8);
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    background: transparent !important; // RIMUOVE IL QUADRATINO DIETRO IL TESTO
+    border: none !important;             // Pulisce bordi indesiderati
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+
+    &:hover {
+        color: $site-teal; // Il tuo arancione!
+        transform: scale(1.05);
+    }
+}
+
+// Per il pulsante Logout che deve sembrare un link
+.btn-as-link {
+    @extend .nav-link;
+    font-family: inherit;
+    display: inline-block;
+}
+
+// Media Query per Desktop
+@media (min-width: 992px) {
+    .nav-toggle {
+        display: none; 
+    }
+    .nav-menu {
+        display: block;
+        position: static;
+        background: transparent; // Assicura che non ci siano sfondi scuri su desktop
+    }
+    .nav-list {
+        flex-direction: row;
+        gap: 2rem;
+    }
+}
+
+.nav-link {
+    color: rgba($white, 0.8);
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    &:hover {
+        color: $site-teal;
+        font-weight: bold;
+        transform: scale(1.1);
+    }
+}
+
+// 4. Media Queries per Responsività (Desktop)
+@media (min-width: 992px) {
+    .nav-toggle {
+        display: none; // Nasconde la tazzina su schermi grandi
+    }
+
+    .nav-menu {
+        display: block; // Sempre visibile
+        position: static;
+        width: auto;
+        padding: 0;
+    }
+
+    .nav-list {
+        flex-direction: row; // Link affiancati
+        gap: 2rem;
+    }
+}
+
+// 14. Immagine HomePage (Cup & Kettle)
+.cup-kettle-container {
+    width: 100%; // Occupa tutta la larghezza disponibile
+    display: flex;
+    justify-content: center; // Centra l'immagine orizzontalmente
+    margin: 3rem 0; // Spazio sopra e sotto (circa 48px)
+    padding: 0 1rem; // Un po' di "respiro" sui lati su mobile
+
+    .cup-kettle-img {
+        // --- CUORE DELLA RESPONSIVITÀ ---
+        height: 35vh; // Altezza fissa basata sulla finestra (come richiesto)
+        width: auto; // Larghezza automatica per mantenere le proporzioni
+        
+        // --- FLUIDITÀ ---
+        max-width: 100%; // Non diventare mai più larga del contenitore (mobile)
+        
+        // --- ESTETICA ---
+        object-fit: contain; // Assicura che l'immagine sia interamente visibile senza ritagli
+        filter: drop-shadow(0 8px 15px rgba($site-forest, 0.1)); // Un'ombra leggera e coerente
+        
+        // Un piccolo effetto al passaggio del mouse (opzionale ma carino)
+        transition: transform 0.3s ease;
+        &:hover {
+            transform: translateY(-5px) scale(1.02);
+        }
+    }
+}
+
+// 11. Form da Compilare (Scoping con .container-form)
+
+.container-form {
+    width: 100%;
+    max-width: 450px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: rgba($white, 0.4);
+    border: 1px solid rgba($site-forest, 0.1);
+    border-radius: 30px;
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        width: 100%;
+
+        // Rimuove i pallini degli errori
+        .errorlist {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            li {
+                color: #a33b3b;
+                font-size: 0.85rem;
+                background: rgba(#a33b3b, 0.1);
+                padding: 0.5rem;
+                border-radius: 10px;
+                text-align: center;
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            color: $site-forest;
+            text-align: center;
+        }
+
+        // Gli input veri e propri
+        input[type="text"], 
+        input[type="password"], 
+        input[type="email"], 
+        input[type="number"],
+        select, 
+        textarea {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            border: 1px solid rgba($site-forest, 0.2);
+            border-radius: 25px;
+            background-color: rgba($white, 0.7);
+            text-align: center;
+            font-family: inherit;
+            transition: border-color 0.3s;
+
+            &:focus {
+                outline: none;
+                border-color: $site-forest;
+                background-color: $white;
+            }
+        }
+        
+        // Il pulsante di invio dentro questi form
+        button[type="submit"] {
+            @extend .btn-tisaneria;
+            align-self: center; // Centra il pulsante
+        }
+    }
+}
+// static/scss/style.scss
+
+.container {
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    
+    // LA CURA: Trasformiamo il container in un ufficio di collocamento centrale
+    display: flex;
+    flex-direction: column; // Mette gli elementi uno sotto l'altro
+    align-items: center;    // CENTRA FISICAMENTE tutto ciò che sta dentro
+    text-align: center;     // Centra il testo all'interno degli elementi
+    
+    // Margini responsivi (quelli che abbiamo deciso prima)
+    padding-left: 1rem;
+    padding-right: 1rem;
+    margin-top: 2rem; 
+
+    @media (min-width: 768px) {
+        width: 90%;
+        margin-top: 4rem; 
+    }
+
+    @media (min-width: 1200px) {
+        max-width: 1140px;
+        margin-top: 6rem; 
+    }
+}
+
+// Forza i titoli a prendersi tutto lo spazio per centrarsi meglio
+h1, h2, h3 {
+    width: 100%; 
+    font-family: 'Indie Flower', cursive;
+    margin-bottom: 1.5rem;
+}
+
+// // Un piccolo trucco: se hai dei form o dei div dentro il container, 
+// // assicurati che siano centrati anche loro se hanno una larghezza fissa
+// .container > * {
+//     display: inline-block; // Permette al text-align: center di funzionare su blocchi
+//     text-align: left;      // Ma mantiene il testo all'interno dei blocchi allineato a sinistra (opzionale)
+//     width: 100%;           // Fa sì che occupino tutto lo spazio centrato
+// }
+
+
+// Stile per i messaggi (alert) per farli stare dentro i margini
+.messages-container {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.btn-as-link {
+    font-family: inherit;
+    padding: 0;
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+// 6. Messaggi/Alert
+.messages-container {
+    margin-bottom: 2rem;
+}
+
+.alert {
+    padding: 1rem;
+    background-color: $white;
+    border-left: 5px solid $site-teal;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+}
+
+// 7. Pulsanti Custom
+.btn-tisaneria {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    
+    // Colori
+    background-color: $site-forest;
+    color: $white;
+    border: 2px solid $site-forest;
+    
+    // Forma e Spaziatura
+    padding: 0.8rem 2rem;
+    border-radius: 50px; // Li rende arrotondati e moderni
+    cursor: pointer;
+    text-decoration: none; // Per i link che sembrano pulsanti
+    
+    // Animazione
+    transition: all 0.3s ease;
+    margin: 0.5rem 0;
+    min-width: 250px; // Li rende tutti della stessa larghezza per ordine visivo
+
+    &:hover {
+        background-color: transparent;
+        color: $site-forest;
+        transform: translateY(-3px); // Piccolo salto verso l'alto
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    &:active {
+        transform: translateY(-1px);
+    }
+}
+
+// Stile secondario (per azioni meno importanti, es. "Indietro")
+.btn-outline {
+    background-color: transparent;
+    color: $site-forest;
+    
+    &:hover {
+        background-color: $site-forest;
+        color: $white;
+    }
+}
+
+// 8. Gestione Rimozione (Magazzino e Personale)
+
+.grid-rimuovi {
+    width: fit-content;      // La tabella si stringe o allarga in base al contenuto
+    min-width: 400px;        // Evita che diventi troppo minuscola
+    max-width: 95%;          // Non esce mai dallo schermo
+    margin: 2rem auto;
+    
+    ul {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;         // Spazio tra le righe
+    }
+
+    li {
+        display: grid;
+        grid-template-columns: 3fr 1fr; // La proporzione 75% e 25%
+        align-items: center;
+        background-color: rgba($white, 0.4);
+        padding: 0.8rem 1.5rem;
+        border-radius: 8px;
+        border: 1px solid rgba($site-forest, 0.1);
+        gap: 1rem;
+        text-align: left;    // Allinea il testo a sinistra per leggibilità
+    }
+
+    .cella-dx {
+        justify-self: end;   // Spinge il pulsante tutto a destra
+    }
+}
+
+// Versione "Pericolo" del pulsante Elimina
+.btn-elimina {
+    @extend .btn-tisaneria;  // Eredita lo stile del pulsante base
+    min-width: auto;         // Rimuove la larghezza fissa di 250px
+    padding: 0.5rem 1.2rem;  // Più compatto
+    font-size: 0.8rem;
+    background-color: transparent;
+    color: #a33b3b;          // Un rosso cupo elegante (non troppo acceso)
+    border-color: #a33b3b;
+
+    &:hover {
+        background-color: #a33b3b;
+        color: $white;
+    }
+}
+
+// 9. Area Operativa "Usa Tisana"
+.div-usa-tis {
+    background-color: rgba($white, 0.4); 
+    
+    // Bordi arrotondati e riga come il footer
+    border: 1px solid rgba($site-forest, 0.2);
+    border-radius: 30px; // Arrotondato ma non troppo "pillola" se preferisci
+    padding: 2.5rem;
+    
+    // Disposizione in colonna
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    
+    margin: 2rem auto;
+    width: 95%; // Su mobile occupa quasi tutto
+
+    // Responsività per Desktop (max 40%)
+    @media (min-width: 992px) {
+        width: 40%;
+        max-width: 600px;
+    }
+
+    form {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.2rem;
+    }
+
+    label {
+        font-weight: 600;
+        color: $site-forest;
+        font-size: 0.95rem;
+    }
+
+    // Stile per i campi di input e select
+    select, input[type="number"] {
+        width: 100%;
+        max-width: 400px;
+        padding: 0.8rem;
+        border: 1px solid rgba($site-forest, 0.2);
+        border-radius: 15px;
+        background-color: rgba($white, 0.7);
+        text-align: center;
+        font-family: inherit;
+
+        &:focus {
+            outline: none;
+            border-color: $site-teal; // Un tocco di arancione al clic
+        }
+    }
+}
+
+// 10. Area Segnalazioni (Stile Card Diario)
+.lista-segnalazioni {
+    width: 100%;
+    max-width: 800px; // Evita che le righe diventino troppo lunghe su PC
+    margin: 2rem auto;
+
+    ul {
+        list-style: none; // RIMUOVE I PALLINI
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem; // SPAZIO TRA UNA NOTA E L'ALTRA
+    }
+
+    li {
+        text-align: center; // TUTTO CENTRATO
+        background-color: rgba($white, 0.3);
+        padding: 2rem;
+        border-radius: 20px;
+        border: 1px solid rgba($site-forest, 0.1);
+        transition: transform 0.3s ease;
+
+        &:hover {
+            transform: translateY(-5px); // Effetto sollevamento al passaggio
+            background-color: rgba($white, 0.5);
+        }
+    }
+
+    strong {
+        color: $site-forest;
+        display: block; // Mette i titoli su righe separate
+        margin-bottom: 0.2rem;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .data-ora {
+        font-size: 0.8rem;
+        color: rgba($site-forest, 0.6);
+        margin-bottom: 1.5rem;
+        display: block;
+    }
+
+    p {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1.2rem;
+        color: $site-forest;
+        margin-top: 1rem;
+        line-height: 1.4;
+        
+        em {
+            font-style: normal; // Rimuoviamo l'italico standard se usiamo Indie Flower
+        }
+    }
+
+    // Riga decorativa tra le info e il messaggio
+    .separatore-nota {
+        width: 30%;
+        height: 1px;
+        background-color: rgba($site-forest, 0.2);
+        margin: 1rem auto;
+    }
+}
+
+// 12. Catalogo Tisane (Stile Card minimal)
+.list_tisane {
+    list-style: none; // Rimuove i pallini
+    padding: 0;
+    margin: 2rem auto;
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; // MARGINE RIDOTTO tra una tisana e l'altra
+
+    .box-catalogo-tis {
+        background-color: rgba(255, 255, 255, 0.4);
+        border: 1px solid rgba(47, 64, 47, 0.1);
+        border-radius: 20px;
+        padding: 1.5rem;
+        text-align: center; // TUTTO CENTRATO
+        transition: transform 0.3s ease;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.6);
+            transform: scale(1.02);
+        }
+    }
+
+    // Titolo in Indie Flower con l'icona foglia
+    .nome-tisana {
+        font-family: 'Indie Flower', cursive;
+        font-size: 1.8rem;
+        color: #2f402f;
+        display: block;
+        margin-bottom: 0.5rem;
+
+        i { 
+            font-size: 1.2rem;
+            margin-right: 0.5rem;
+        }
+    }
+
+    // Info in Montserrat
+    .info-tisana {
+        font-family: 'Montserrat', sans-serif;
+        color: rgba(47, 64, 47, 0.8);
+        line-height: 1.6;
+
+        .descrizione {
+            font-style: italic;
+            display: block;
+            margin-bottom: 0.8rem;
+        }
+
+        .prezzo {
+            font-weight: 700;
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+        }
+    }
+}
+
+// 13. Menu Guest (Semplice e Botanico)
+.tisane-guest {
+    list-style: none; // Via i punti standard
+    padding: 0;
+    margin: 3rem auto;
+    width: 90%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; // Centra l'elenco nella pagina
+    gap: 3vh; // Il margine che hai chiesto (circa 2-3vh)
+
+    li {
+        position: relative;
+        padding-left: 2.5rem; // Spazio per la fogliolina a sinistra
+        text-align: center;
+        font-family: 'Montserrat', sans-serif;
+        color: $site-forest;
+        font-size: 1.1rem;
+        line-height: 1.4;
+
+        // LA FOGLIOLINA SVG
+        &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            // Inseriamo il tuo SVG codificato (colore site-forest)
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%232f402f' viewBox='0 0 16 16'%3E%3Cpath d='M1.4 1.7c.216.289.65.84 1.725 1.274 1.093.44 2.884.774 5.834.528l.37-.023c1.823-.06 3.117.598 3.956 1.579C14.16 6.082 14.5 7.41 14.5 8.5c0 .58-.032 1.285-.229 1.997q.198.248.382.54c.756 1.2 1.19 2.563 1.348 3.966a1 1 0 0 1-1.98.198c-.13-.97-.397-1.913-.868-2.77C12.173 13.386 10.565 14 8 14c-1.854 0-3.32-.544-4.45-1.435-1.125-.887-1.89-2.095-2.391-3.383C.16 6.62.16 3.646.509 1.902L.73.806zm-.05 1.39c-.146 1.609-.008 3.809.74 5.728.457 1.17 1.13 2.213 2.079 2.961.942.744 2.185 1.22 3.83 1.221 2.588 0 3.91-.66 4.609-1.445-1.789-2.46-4.121-1.213-6.342-2.68-.74-.488-1.735-1.323-1.844-2.308-.023-.214.237-.274.38-.112 1.4 1.6 3.573 1.757 5.59 2.045 1.227.215 2.21.526 3.033 1.158.058-.39.075-.782.075-1.158 0-.91-.288-1.988-.975-2.792-.626-.732-1.622-1.281-3.167-1.229l-.316.02c-3.05.253-5.01-.08-6.291-.598a5.3 5.3 0 0 1-1.4-.811'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-size: contain;
+        }
+
+        strong {
+            font-family: 'Indie Flower', cursive;
+            font-size: 1.4rem;
+            color: $site-forest;
+        }
+
+        // Il prezzo un po' più discreto
+        .prezzo-guest {
+            display: block;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 0.2rem;
+        }
+    }
+}

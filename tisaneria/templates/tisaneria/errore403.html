@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}TU. NON. PUOI. PASSAREEEEEE!{% endblock %}
+{% block content %}
+    <h1>UPSY DUPSY!</h1>
+    <h2>Sembra proprio che tu non possa accedere a questa pagina</h2>
+    <p>Torna indietro: ci sono tante altre cose che puoi fare, qui!</p>
+    <a href="{% url 'index' %}">Torna alla pagina iniziale</a>
+{% endblock %}

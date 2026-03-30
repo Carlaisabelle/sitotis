@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Crea Il Tuo Profilo {% endblock %}
+{% block content %}
+    <h1>Stai per Unirti a Noi!</h1>
+    <div class="container-form">
+        <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-tisaneria">Invia</button>
+    </form>
+    </div>
+{% endblock %}

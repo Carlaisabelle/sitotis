@@ -1,0 +1,23 @@
+# Database locale (IL PIÙ IMPORTANTE)
+db.sqlite3
+
+# Ambiente Virtuale (non caricarlo mai, il server ne creerà uno suo)
+venv/
+env/
+
+# Python: file temporanei compilati
+__pycache__/
+*.py[cod]
+
+# Cartella dei file statici RACCOLTI (quella che genera il comando collectstatic)
+# Nota: NON ignorare la tua cartella 'statics/img' dove hai messo la teiera!
+# Ignora solo la cartella di destinazione finale se ne hai una chiamata 'staticfiles'
+staticfiles/
+sitotis/static/scss
+
+# File di sistema (inutili per il codice)
+.DS_Store
+Thumbs.db
+
+# File di configurazione segreti (se ne usi)
+.env

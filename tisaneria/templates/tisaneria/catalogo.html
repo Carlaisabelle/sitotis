@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Il Catalogo delle Tisane{% endblock %}
+{% block content %}
+<h1>Il Catalogo delle Tisane</h1>
+<ul class="list_tisane">
+    {% for tisana in tisane %}
+    <li class="box-catalogo-tis">
+        <span class="nome-tisana">
+            <i class="bi bi-leaf"></i> &ldquo;{{ tisana.nome }}&rdquo;
+        </span>
+        <div class="info-tisana">
+            <span class="descrizione">{{ tisana.descrizione }}</span>
+            {% if user.ruolo != 'CU' %}
+            <div style="font-size: 0.9rem; margin-bottom: 0.5rem;">
+                <em>Nome commerciale:</em> &ldquo;{{tisana.nome_commerciale}}&rdquo;, marca {{tisana.marca}}<br>
+                <em>Infusione:</em> {{tisana.gradi_inf}}°C per {{tisana.tempo_inf}} min
+            </div>
+            {% endif %}
+            <span class="prezzo">€ {{ tisana.prezzo }}</span>
+        </div>
+    </li>
+    {% empty %}
+    <li style="text-align: center; font-family: 'Montserrat';">Nessuna tisana disponibile</li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Menù{% endblock %}
+{% block content %}
+    <h1>Elenco delle tisane che puoi trovare alla Tisaneria</h1>
+    <br>
+    <h3>Per informazioni su ingredienti e allergeni, <a href="{% url 'login' %}">accedi al tuo profilo</a> oppure chiedi al personale!</h3>
+    <br>
+    <ul class="tisane-guest">
+    {% for tisana in tisane %}
+        <li>
+            <strong>&ldquo;{{ tisana.nome }}&rdquo;</strong>
+            <span class="prezzo-guest">€ {{ tisana.prezzo }}</span>
+        </li>
+    {% empty %}
+        <li>Nessuna tisana disponibile</li>
+    {% endfor %}
+</ul>
+{% endblock %}

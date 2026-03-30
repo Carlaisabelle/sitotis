@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Area segnalazioni{% endblock %}
+{% block content %}
+    <h1>Segnalazioni Baristi</h1>
+    
+    <div class="lista-segnalazioni">
+        <ul>
+            {% for segnalazione in segnalazioni %}
+                <li>
+                    <strong>Inviata da:</strong>
+                    <span>{{ segnalazione.autore.username.capitalize }}</span>
+                    <span class="data-ora">{{ segnalazione.nota_del|date:"d/m/Y H:i" }}</span>
+                    
+                    <div class="separatore-nota"></div>
+                    
+                    <strong>Messaggio:</strong> 
+                    <p>"{{ segnalazione.messaggio }}"</p>
+                </li>
+            {% empty %}
+                <li>
+                    <strong>Nessuna segnalazione presente nel database.</strong><br>
+                    Tutto sembra scorrere tranquillamente!
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+    <br>
+    <br>
+    <a href="{% url 'retrobottega' %}"><button class="btn-tisaneria">Torna al Retrobottega</button></a>
+{% endblock %}

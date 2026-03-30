@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Retrobottega{% endblock %}
+{% block content %}
+    <h1>Il Tuo Profilo</h1>
+    <p>Username: {{user.username}}</p>
+    <p>Email: {{user.email}}</p>
+    <br>
+    <a href="{% url 'cambia-password' %}"><button class="btn-tisaneria">Vuoi cambiare la password?</button></a><br>
+
+    {% if user.is_authenticated and user.ruolo == 'CU' %}
+    <br>
+    <br>
+    <div class="container-danger-zone">
+        <p><strong>Zona Pericolo!</strong><br>Se desideri eliminare definitivamente il tuo account, clicca il pulsante qui sotto.</p>
+        <form action="{% url 'cancella_profilo' %}" method="post" onsubmit="return confirm('Sei sicuro? Questa azione non può essere annullata.');">
+            {% csrf_token %}
+            <button class="btn-tisaneria">Elimina Account</button>
+        </form>
+    </div>
+{% endif %}
+{% endblock %}

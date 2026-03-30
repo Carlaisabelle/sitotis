@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Il Magazzino{% endblock %}
+{% block content %}
+<h1>Il Magazzino della Tisaneria</h1>
+<div id="sez-dashboard">
+    <h2>Cosa vuoi fare?</h2>
+    <button id="mostra-crea-tis" class="btn-tisaneria">Aggiungi una tisana</button>
+    <!-- <button id="mostra-modifica-tis">Modifica una tisana</button> -->
+    <button id="mostra-rimuovi-tis" class="btn-tisaneria">Rimuovi una tisana</button>
+
+</div>
+<div class="nascosta" id="sez-crea-tis">
+    <h2>Aggiungi una tisana</h2>
+    <div class="container-form">
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="azione" value="crea-tisana">
+            {{ form.as_p }}
+            <button type="submit" class="btn-tisaneria">Salva</button>
+            <button type="reset" class="btn-tisaneria">Ricomincia</button>
+            <button class="indietro btn-tisaneria">Torna indietro</button>
+        </form>
+    </div>
+</div>
+<div class="nascosta grid-rimuovi" id="sez-rimuovi-tis">
+    <h2>Rimuovi una tisana</h2>
+    <ul>{% for tisana in tisane %}
+        <li>
+            <span class="info-testo">{{tisana.nome_commerciale}} ({{tisana.marca}})</span>
+           <form method="post" class="cella-dx">
+                {% csrf_token%}
+                <input type="hidden" name="tisana_id" value="{{ tisana.id }}" class="cella-sx">
+                <button type="submit" name="azione" value="rimuovi-tisana" class="btn-elimina">Elimina</button>
+            </form>
+        </li>
+        {% empty %}
+        <li>Non ci sono tisane da rimuovere.</li>
+        {% endfor %}
+    </ul>
+    <br>
+    <button type="button" class="indietro btn-tisaneria">Indietro</button>
+</div>
+
+<script>
+
+    const sezDashboard = document.querySelector('#sez-dashboard')
+    const sezCrea = document.querySelector('#sez-crea-tis')
+    const sezRimuovi = document.querySelector('#sez-rimuovi-tis')
+    // const sezModifica = document.querySelector('#sez-modifica-tis')
+
+
+    document.querySelector('#mostra-crea-tis').onclick = () => {
+        sezDashboard.classList.add('nascosta');
+        sezCrea.classList.remove('nascosta');
+    };
+
+    // document.querySelector('#mostra-modifica-tis').onclick = () => {
+    //     sezDashboard.classList.add('nascosta');
+    //     sezModifica.classList.remove('nascosta');
+    // };
+
+    document.querySelector('#mostra-rimuovi-tis').onclick = () => {
+        sezDashboard.classList.add('nascosta');
+        sezRimuovi.classList.remove('nascosta');
+    };
+
+
+    document.querySelectorAll('.indietro').forEach(button => {
+        button.onclick = () => {
+            sezCrea.classList.add('nascosta');
+            sezRimuovi.classList.add('nascosta');
+            sezDashboard.classList.remove('nascosta');
+        }
+    });
+</script>
+{% endblock %}

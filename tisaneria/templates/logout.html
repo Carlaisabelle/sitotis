@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Logout{% endblock %}
+{% block content %}
+{% if user.is_authenticated %}
+    <div class="container form-btn-link">
+        <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn-tisaneria">Logout</button>
+    </form>
+    </div>
+{% else %}
+    <div class="container form-btn-link">
+        <form action="{% url 'login' %}" method="post">
+        <button type="submit" class="btn-tisaneria">Login</button>
+        </form>
+    </div>
+{% endif %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Il Retrobottega{% endblock %}
+{% block content %}
+<h1>Il Retrobottega</h1>
+<div class="div-usa-tis">
+    <h2><strong>Prendi una Tisana</strong></h2>
+    <form action="{% url 'retrobottega' %}" method="post">
+        {% csrf_token %}
+        <label>Scegli la tisana:</label>
+        <select name="tis_ordinata">
+            <option value="">-- Seleziona --</option>
+            {% for tisana in tisane %}
+            <option value="{{ tisana.id }}">&ldquo;{{ tisana.nome }}&rdquo;
+                (&ldquo;{{ tisana.nome_commerciale }}&rdquo;, marca: {{ tisana.marca }},
+                {% if tisana.tipo == 'B' %}in bustine{% else %}sfusa{% endif %})</option>
+            {% endfor %}
+        </select>
+        <label for="preso">Quantità:</label>
+        <input type="number" name="preso" id="preso"
+            placeholder="Bustine/Grammi prelevati">
+        <button type="submit" class="btn-tisaneria">Invia</button>
+    </form>
+</div>
+
+{% if user.is_authenticated and user.ruolo == 'OW' %}
+<a href="{% url 'personale' %}"><button class="btn-tisaneria">Gestisci il personale</button></a>
+<a href="{% url 'magazzino' %}"><button class="btn-tisaneria">Gestisci il magazzino</button></a>
+<a href="{% url 'area-segnalazioni' %}"><button class="btn-tisaneria">Consulta le segnalazioni</button></a>
+
+{% elif user.is_authenticated and user.ruolo == 'BA' %}
+<a href="{% url 'segnalazione' %}"><button class="btn-tisaneria">Manda una segnalazione</button></a>
+{% endif %}
+
+{% endblock %}

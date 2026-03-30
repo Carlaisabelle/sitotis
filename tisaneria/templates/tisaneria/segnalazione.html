@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Invia una Segnalazione{% endblock %}
+{% block content %}
+<h1>Invia una Segnalazione</h1>
+
+<div id="menu-segnal" class="menu-segnal">
+    <button class="nuova-segnal btn-tisaneria">Nuova Segnalazione</button>
+    <button class="vecchie-segnal btn-tisaneria">Storico Segnalazioni</button>
+    <a href="{% url 'retrobottega' %}"><button class="btn-tisaneria">Torna Indietro</button></a>
+</div>
+
+<div id="form-segnal" class="nascosta">
+    <h3>Cosa vuoi segnalare?</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-tisaneria">Invia ora</button>
+    </form>
+    <button class="indietro btn-tisaneria">Torna indietro</button>
+</div>
+
+<div id="elenco-segnal" class="lista-segnalazioni nascosta">
+    <h3>Le tue segnalazioni</h3>
+    <ul>
+        {% for segnalazione in segnalazioni %}
+        <li>
+            <span class="data-ora">Il {{ segnalazione.nota_del|date:"d/m/Y" }} alle {{ segnalazione.nota_del|date:"H:i" }} hai scritto:</span>
+            <div class="separatore-nota"></div>
+            <p>&ldquo;{{ segnalazione.messaggio }}&rdquo;</p>
+        </li>
+        {% empty %}
+        <li class="vuota">
+            <strong>Ancora nessuna segnalazione da mostrare.</strong>
+        </li>
+        {% endfor %}
+    </ul>
+    <button class="indietro btn-tisaneria">Torna indietro</button>
+</div>
+
+<script>
+    // Selezioniamo gli elementi assicurandoci che gli ID esistano nell'HTML sopra
+    const btnNuova = document.querySelector('.nuova-segnal');
+    const btnVecchie = document.querySelector('.vecchie-segnal');
+
+    const dashMenu = document.getElementById('menu-segnal');
+    const boxForm = document.getElementById('form-segnal');
+    const boxElenco = document.getElementById('elenco-segnal');
+
+    // Funzione per i tasti indietro
+    document.querySelectorAll('.indietro').forEach(button => {
+        button.onclick = (e) => {
+            e.preventDefault(); // Evita che il bottone provi a inviare il form
+            boxForm.classList.add('nascosta');
+            boxElenco.classList.add('nascosta');
+            dashMenu.classList.remove('nascosta');
+        }
+    });
+
+    // Mostra il Form
+    btnNuova.onclick = () => {
+        dashMenu.classList.add('nascosta');
+        boxForm.classList.remove('nascosta');
+    };
+
+    // Mostra l'Elenco
+    btnVecchie.onclick = () => {
+        dashMenu.classList.add('nascosta');
+        boxElenco.classList.remove('nascosta');
+    };
+</script>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Il Personale{% endblock %}
+{% block content %}
+<h1>Il Personale della Tisaneria</h1>
+<div class="sez-visibile" id="sez-dashboard">
+    <h2>Cosa vuoi fare?</h2>
+    <button id="mostra-crea" class="btn-tisaneria">Aggiungi un barista</button>
+    <button id="mostra-rimuovi" class="btn-tisaneria">Rimuovi un barista</button>
+</div>
+<div class="nascosta" id="sez-crea">
+    <h2>Aggiungi barista</h2>
+    <div class="container-form">
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="azione" value="crea-barista">
+            {{ form.as_p }}
+            <button type="submit" class="btn-tisaneria">Salva</button>
+            <button type="reset" class="btn-tisaneria">Ricomincia</button>
+            <button class="indietro btn-tisaneria">Torna indietro</button>
+        </form>
+    </div>
+</div>
+<div class="nascosta grid-rimuovi" id="sez-rimuovi">
+    <h2>Rimuovi barista</h2>
+    <ul>{% for barista in baristi %}
+        <li>
+            <span class="info-testo"><strong>{{barista.username}}</strong></span>
+            <form method="post" class="cella-dx">
+                {% csrf_token%}
+                <input type="hidden" name="barista_id" value="{{ barista.id }}" class="cella-sx">
+                <button type="submit" name="azione" value="rimuovi-barista" class="btn-elimina">Elimina</button>
+            </form>
+        </li>
+        {% empty %}
+        <li>Non ci sono baristi registrati.</li>
+        {% endfor %}
+    </ul>
+    <br>
+    <button type="button" class="indietro btn-tisaneria">Indietro</button>
+</div>
+
+<script>
+    // le sezioni
+    const sezDashboard = document.querySelector('#sez-dashboard')
+    const sezCrea = document.querySelector('#sez-crea')
+    const sezRimuovi = document.querySelector('#sez-rimuovi')
+
+    // Bottoni apertura
+    document.querySelector('#mostra-crea').onclick = () => {
+        sezDashboard.classList.add('nascosta');
+        sezCrea.classList.remove('nascosta');
+    };
+
+    document.querySelector('#mostra-rimuovi').onclick = () => {
+        sezDashboard.classList.add('nascosta');
+        sezRimuovi.classList.remove('nascosta');
+    };
+
+    // Gestione di tutti i bottoni "Indietro"
+    document.querySelectorAll('.indietro').forEach(button => {
+        button.onclick = () => {
+            sezCrea.classList.add('nascosta');
+            sezRimuovi.classList.add('nascosta');
+            sezDashboard.classList.remove('nascosta');
+        }
+    });
+</script>
+{% endblock %}
